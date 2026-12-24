@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Minimizable Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <span class="sidebar-brand">Admin</span>
+        <button
+          type="button"
+          id="sidebar-toggle"
+          class="sidebar-toggle"
+          aria-label="Toggle sidebar"
+          title="Toggle sidebar"
+        >
+          &#9776;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul id="sidebar-menu" class="sidebar-menu">
+          <li>
+            <button
+              type="button"
+              class="nav-item active"
+              data-tab="requests"
+            >
+              <span class="nav-icon" aria-hidden="true">&#9776;</span>
+              <span class="nav-label">Requests</span>
+            </button>
+          </li>
+          <!-- Add future tabs here -->
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Open menu"
+        >
+          &#9776;
+        </button>
+        <h1 id="page-title" class="page-title">Requests</h1>
+      </header>
+
+      <main class="content-area">
+        <!-- Requests Tab -->
+        <section id="tab-requests" class="tab-panel active">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="request-type" class="form-label">Request Type</label>
+              <select id="request-type" class="form-select">
+                <option value="CYCLE_TEST">CYCLE_TEST</option>
+                <option value="SEMESTER">SEMESTER</option>
+                <option value="MOBILE_NUMBER">MOBILE_NUMBER</option>
+                <option value="ADDRESS">ADDRESS</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="request-status" class="form-label">Status</label>
+              <select id="request-status" class="form-select">
+                <option value="PENDING">PENDING</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </div>
+
+            <div class="filter-action">
+              <button type="button" id="fetch-btn" class="fetch-btn">
+                Fetch
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="dashboard-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div id="requests-container" class="requests-container">
+            <p class="empty-state">Select filters and click Fetch to load requests.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Request Details Toggle Box / Modal -->
+  <div
+    id="detail-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Request Details</h2>
+        <button
+          type="button"
+          id="modal-close"
+          class="modal-close"
+          aria-label="Close details"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-completed" class="btn-completed">
+          Completed
+        </button>
+        <button type="button" id="btn-rejected" class="btn-rejected">
+          Rejected
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Answer / Action Toggle Box -->
+  <div
+    id="answer-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="answer-modal-title"
+    hidden
+  >
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="answer-modal-title" class="modal-title">Complete Request</h2>
+        <button
+          type="button"
+          id="answer-modal-close"
+          class="modal-close"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="answer-form">
+        <div id="answer-modal-body" class="modal-body"></div>
+
+        <div id="answer-status" class="status-message answer-status" role="status" aria-live="polite"></div>
+
+        <div class="modal-footer">
+          <button type="button" id="answer-cancel-btn" class="view-btn">
+            Cancel
+          </button>
+          <button type="submit" id="answer-submit-btn" class="fetch-btn">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
