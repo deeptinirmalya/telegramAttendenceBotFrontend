@@ -10,12 +10,17 @@ const CONFIG = {
 };
 
 /**
- * Reads the CSRF token from document.cookie.
- * Cookie name is defined inside CONFIG.CSRF_COOKIE_NAME for easy updates.
+ * Reads the CSRF token from localStorage (with document.cookie fallback).
+ * Key/cookie name is defined inside CONFIG.CSRF_COOKIE_NAME for easy updates.
  * @returns {string|null} The CSRF token value, or null if not found.
  */
 function getCsrfToken() {
   const cookieName = CONFIG.CSRF_COOKIE_NAME;
+  const storedToken = localStorage.getItem(cookieName);
+  if (storedToken) {
+    return storedToken;
+  }
+
   const cookies = document.cookie ? document.cookie.split(";") : [];
 
   for (let i = 0; i < cookies.length; i++) {

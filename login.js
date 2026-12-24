@@ -64,6 +64,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = await response.json().catch(() => ({}));
 
       if (result.success) {
+        if (result.data?.csrf_token) {
+          localStorage.setItem(CONFIG.CSRF_COOKIE_NAME, result.data.csrf_token);
+        }
         const role = result.data?.role ? ` (${result.data.role})` : "";
         showStatus(`${result.message || "Login successful"}${role}.`, false);
         window.location.href = "dashboard.html";
