@@ -122,14 +122,48 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     modalBody.innerHTML = fields
-      .map(
-        ([key, val]) => `
+      .map(([key, val]) => {
+        const displayVal = String(val ?? "-");
+        if (key === "Requested Roll" && val !== null && val !== undefined && String(val).trim() !== "" && displayVal !== "-") {
+          return `
         <div class="detail-row">
           <span class="detail-key">${key}</span>
-          <span class="detail-val">${String(val ?? "-")}</span>
-        </div>`
-      )
+          <span class="detail-val detail-val-with-copy">
+            <span>${displayVal}</span>
+            <button type="button" class="copy-btn" data-copy="${displayVal.replace(/"/g, "&quot;")}" title="Copy roll number" aria-label="Copy roll number">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </span>
+        </div>`;
+        }
+        return `
+        <div class="detail-row">
+          <span class="detail-key">${key}</span>
+          <span class="detail-val">${displayVal}</span>
+        </div>`;
+      })
       .join("");
+
+    const copyBtn = modalBody.querySelector(".copy-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text = copyBtn.getAttribute("data-copy") || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.classList.add("copied");
+          copyBtn.title = "Copied!";
+          setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.title = "Copy roll number";
+          }, 1500);
+        } catch {
+          // Ignore clipboard errors
+        }
+      });
+    }
 
     detailModal.hidden = false;
   }
@@ -163,6 +197,15 @@ document.addEventListener("DOMContentLoaded", () => {
     dynamicRowCount = 0;
   }
 
+  function attachDynamicInputEnterHandler(input) {
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("add-dynamic-row")?.click();
+      }
+    });
+  }
+
   function addSemesterRow(container) {
     dynamicRowCount += 1;
     const semNo = dynamicRowCount;
@@ -179,6 +222,9 @@ document.addEventListener("DOMContentLoaded", () => {
       />
     `;
     container.appendChild(card);
+    const input = card.querySelector("input");
+    attachDynamicInputEnterHandler(input);
+    input.focus();
   }
 
   function addCycleTestRow(container) {
@@ -199,6 +245,9 @@ document.addEventListener("DOMContentLoaded", () => {
       />
     `;
     container.appendChild(card);
+    const input = card.querySelector("input");
+    attachDynamicInputEnterHandler(input);
+    input.focus();
   }
 
   function openAnswerModal(action) {
